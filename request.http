@@ -1,0 +1,214 @@
+@baseUrl = http://127.0.0.1:8080/api
+
+### Dodanie lokalizacji 1
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "Poland",
+  "latitude": 53.4285,
+  "longitude": 14.5528
+}
+
+### Dodanie lokalizacji 2
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "city": "Warszawa",
+  "country": "Poland",
+  "latitude": 52.2297,
+  "longitude": 21.0122
+}
+
+### Dodanie lokalizacji 3
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "city": "Berlin",
+  "country": "Germany",
+  "latitude": 52.5200,
+  "longitude": 13.4050
+}
+
+### Pobranie wszystkich lokalizacji
+GET {{baseUrl}}/locations
+Accept: application/json
+
+### Pobranie lokalizacji o ID 1
+GET {{baseUrl}}/locations/1
+Accept: application/json
+
+### Dodanie pomiaru 1 - Szczecin
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "celsius": 5.2,
+  "humidity": 75.0,
+  "pressure": 1015.0,
+  "wind": 12.0,
+  "description": "Cloudy",
+  "location": "{{baseUrl}}/locations/1"
+}
+
+### Dodanie pomiaru 2 - Szczecin
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-02",
+  "celsius": 4.5,
+  "humidity": 82.0,
+  "pressure": 1012.0,
+  "wind": 15.0,
+  "description": "Rainy",
+  "location": "{{baseUrl}}/locations/1"
+}
+
+### Dodanie pomiaru 3 - Szczecin
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-03",
+  "celsius": 6.1,
+  "humidity": 70.0,
+  "pressure": 1020.0,
+  "wind": 8.0,
+  "description": "Sunny",
+  "location": "{{baseUrl}}/locations/1"
+}
+
+### Dodanie pomiaru 4 - Warszawa
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-02",
+  "celsius": 2.5,
+  "humidity": 80.0,
+  "pressure": 1018.0,
+  "wind": 10.0,
+  "description": "Cloudy",
+  "location": "{{baseUrl}}/locations/2"
+}
+
+### Dodanie pomiaru 5 - Berlin
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-03",
+  "celsius": 7.0,
+  "humidity": 65.0,
+  "pressure": 1022.0,
+  "wind": 5.0,
+  "description": "Sunny",
+  "location": "{{baseUrl}}/locations/3"
+}
+
+### Pobranie wszystkich pomiarów
+GET {{baseUrl}}/measurements
+Accept: application/json
+
+### Pobranie pojedynczego pomiaru
+GET {{baseUrl}}/measurements/1
+Accept: application/json
+
+### Pobranie pomiarów dla Szczecina przez relację
+GET {{baseUrl}}/locations/1/measurements
+Accept: application/json
+
+### Pobranie lokalizacji przypisanej do pomiaru
+GET {{baseUrl}}/measurements/1/location
+Accept: application/json
+
+### Aktualizacja lokalizacji Berlin
+PUT {{baseUrl}}/locations/3
+Content-Type: application/json
+
+{
+  "city": "Berlin",
+  "country": "Germany",
+  "latitude": 52.5201,
+  "longitude": 13.4051
+}
+
+### Aktualizacja pomiaru 1
+PUT {{baseUrl}}/measurements/1
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "celsius": 5.8,
+  "humidity": 77.0,
+  "pressure": 1016.0,
+  "wind": 11.0,
+  "description": "Partly cloudy",
+  "location": "{{baseUrl}}/locations/1"
+}
+
+### Częściowa aktualizacja lokalizacji
+PATCH {{baseUrl}}/locations/3
+Content-Type: application/json
+
+{
+  "latitude": 52.5202
+}
+
+### Częściowa aktualizacja pomiaru
+PATCH {{baseUrl}}/measurements/1
+Content-Type: application/json
+
+{
+  "celsius": 6.5
+}
+
+### Wyszukiwanie lokalizacji w Polsce
+GET {{baseUrl}}/locations/search/findByCountry?country=Poland
+Accept: application/json
+
+### Wyszukiwanie lokalizacji w Niemczech
+GET {{baseUrl}}/locations/search/findByCountry?country=Germany
+Accept: application/json
+
+### Wyszukiwanie Szczecina
+GET {{baseUrl}}/locations/search/findByCity?city=Szczecin
+Accept: application/json
+
+### Pomiary Szczecina od 2 grudnia
+GET {{baseUrl}}/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-02&location={{baseUrl}}/locations/1
+Accept: application/json
+
+### Pierwsza strona lokalizacji w Polsce
+GET {{baseUrl}}/locations/search/findByCountry?country=Poland&page=0&size=1&sort=city,asc
+Accept: application/json
+
+### Druga strona lokalizacji w Polsce
+GET {{baseUrl}}/locations/search/findByCountry?country=Poland&page=1&size=1&sort=city,asc
+Accept: application/json
+
+### Pierwsza strona pomiarów
+GET {{baseUrl}}/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-01&location={{baseUrl}}/locations/1&page=0&size=2&sort=date,asc
+Accept: application/json
+
+### Druga strona pomiarów
+GET {{baseUrl}}/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-01&location={{baseUrl}}/locations/1&page=1&size=2&sort=date,asc
+Accept: application/json
+
+### Usunięcie pomiaru Berlina
+DELETE {{baseUrl}}/measurements/5
+
+### Sprawdzenie usunięcia pomiaru
+GET {{baseUrl}}/measurements/5
+
+### Usunięcie lokalizacji Berlin
+DELETE {{baseUrl}}/locations/3
+
+### Sprawdzenie usunięcia lokalizacji
+GET {{baseUrl}}/locations/3
+
