@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/SpringBootJPA.iml" filepath="$PROJECT_DIR$/.idea/SpringBootJPA.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Spring.iml" filepath="$PROJECT_DIR$/.idea/Spring.iml" />
+      <module fileurl="file://$PROJECT_DIR$/SpringBootJPA/SpringBootJPA.iml" filepath="$PROJECT_DIR$/SpringBootJPA/SpringBootJPA.iml" />
     </modules>
   </component>
 </project>
