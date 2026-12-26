@@ -1,4 +1,4 @@
-@baseUrl = http://127.0.0.1:8080/api
+@baseUrl = http://127.0.0.1:53878/api
 
 ### Dodanie lokalizacji 1
 POST {{baseUrl}}/locations
@@ -207,8 +207,35 @@ DELETE {{baseUrl}}/measurements/5
 GET {{baseUrl}}/measurements/5
 
 ### Usunięcie lokalizacji Berlin
-DELETE {{baseUrl}}/locations/3
+DELETE {{baseUrl}}/locations
 
 ### Sprawdzenie usunięcia lokalizacji
-GET {{baseUrl}}/locations/3
+GET {{baseUrl}}/locations
 
+### Dodanie pomiaru Berlina
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-10",
+  "celsius": 6.5,
+  "humidity": 72.0,
+  "pressure": 1018.0,
+  "wind": 8.0,
+  "description": "Cloudy",
+  "location": "{{baseUrl}}/locations/3"
+}
+
+### Dodanie drugiego pomiaru Berlina
+POST {{baseUrl}}/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-11",
+  "celsius": 8.2,
+  "humidity": 65.0,
+  "pressure": 1022.0,
+  "wind": 5.0,
+  "description": "Sunny",
+  "location": "{{baseUrl}}/locations/3"
+}

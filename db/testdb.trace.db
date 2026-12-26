@@ -1,0 +1,8 @@
+2026-12-26 22:22:34.139274+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabela "MEASUREMENT" nie istnieje
+Table "MEASUREMENT" not found; SQL statement:
+DELETE FROM MEASUREMENT [42102-252]
+2026-12-26 22:22:34.143273+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabela "LOCATION" nie istnieje
+Table "LOCATION" not found; SQL statement:
+DELETE FROM LOCATION [42102-252]
